@@ -5,6 +5,7 @@
 package Clases;
 
 
+import com.mycompany.mesa_ayuda.Historial;
 import com.mycompany.mesa_ayuda.Menu;
 import com.mycompany.mesa_ayuda.Registro_incidencias;
 import java.sql.PreparedStatement;
@@ -40,17 +41,19 @@ public class CLogin1 {
                  int idRol = rs.getInt("id_rol");
                 String nombre = rs.getString("Nombre");
                 int idUsuario = rs.getInt("idUsuario");
+                int idDepartamento = rs.getInt("Id_departamento");
                 
                  Sesion.idUsuario = idUsuario;
                  Sesion.nombreUsuario = nombre;
                   Sesion.idRol = idRol;
+                  Sesion.idDepartamento =idDepartamento;    
                 
-               if(idRol == 1 || idRol == 3 || idRol ==4){ // Solo Alumno y Administrativo tienen acceso al registro
-        JOptionPane.showMessageDialog(null, "Bienvenido " + nombre + ". Desplegando formulario");
-        AbrirPantallaRegistro();
-    } else { // Cualquier otro rol no tiene permisos
-        JOptionPane.showMessageDialog(null, "Bienvenido " + nombre + ". No tiene permisos para registro");
+               if(idRol == 1 || idRol == 2 || idRol ==4){ // Solo tienen acceso al seguimiento
+        JOptionPane.showMessageDialog(null, "Bienvenido " + nombre + ". Desplegando historial");
         AbrirPantallaBienvenido();
+    } else { // Cualquier otro rol no tiene permisos
+        JOptionPane.showMessageDialog(null, "Bienvenido " + nombre + ". Desplegando formularioo");
+           AbrirPantallaRegistro();
     }
             }
             else{
@@ -70,7 +73,7 @@ public class CLogin1 {
     }
      public static void AbrirPantallaBienvenido(){
          // manda al usuario con otros permisos a la pantalla de bienvenidos
-         Menu men = new Menu();
+         Historial men = new Historial();
          men.setLocationRelativeTo(null);
          men.setVisible(true);
      }

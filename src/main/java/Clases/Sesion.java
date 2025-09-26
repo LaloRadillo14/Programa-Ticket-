@@ -12,4 +12,5 @@ public class Sesion {
      public static int idUsuario;
     public static String nombreUsuario;
     public static int idRol;
+    public static int idDepartamento;
 }

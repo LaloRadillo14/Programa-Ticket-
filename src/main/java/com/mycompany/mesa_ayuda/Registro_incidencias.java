@@ -36,6 +36,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
         LlenarDepartamento();
         Jtf_titulo.requestFocus();
         mostrarUsuarioLogeado();
+        FiltroBOTON();
     }
 
      public void limpiar_campos(){
@@ -110,6 +111,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
         CB_prioridad = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        Btn_regresar = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         Jtf_tipoUsuario = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
@@ -143,20 +145,33 @@ public class Registro_incidencias extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Registro de incidencias");
 
+        Btn_regresar.setBackground(new java.awt.Color(0, 153, 255));
+        Btn_regresar.setForeground(new java.awt.Color(0, 0, 0));
+        Btn_regresar.setText("Regresar");
+        Btn_regresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Btn_regresarActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(69, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(Btn_regresar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(191, 191, 191))
+                .addGap(123, 123, 123))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(jLabel1)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Btn_regresar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(16, Short.MAX_VALUE))
         );
 
@@ -171,6 +186,11 @@ public class Registro_incidencias extends javax.swing.JFrame {
         Jtf_tipoUsuario.setBackground(new java.awt.Color(255, 255, 255));
         Jtf_tipoUsuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Jtf_tipoUsuario.setForeground(new java.awt.Color(0, 0, 0));
+        Jtf_tipoUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Jtf_tipoUsuarioActionPerformed(evt);
+            }
+        });
         CB_prioridad.add(Jtf_tipoUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 110, 130, 30));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -181,6 +201,11 @@ public class Registro_incidencias extends javax.swing.JFrame {
         Jtf_titulo.setBackground(new java.awt.Color(255, 255, 255));
         Jtf_titulo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Jtf_titulo.setForeground(new java.awt.Color(0, 0, 0));
+        Jtf_titulo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Jtf_tituloActionPerformed(evt);
+            }
+        });
         CB_prioridad.add(Jtf_titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 590, 40));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -298,9 +323,8 @@ public class Registro_incidencias extends javax.swing.JFrame {
     }//GEN-LAST:event_CB_departamentosActionPerformed
 
     private void Btn_agregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_agregarActionPerformed
-          validar_campos();
-
-//Este bloque de código se encarga de agregar un nuevo ticket al sistema
+        if(validar_campos() == 1){
+           //Este bloque de código se encarga de agregar un nuevo ticket al sistema
         try {
         Connection con = BD_Conexion.conectar();
 
@@ -400,8 +424,48 @@ public class Registro_incidencias extends javax.swing.JFrame {
     } catch (SQLException ex) {
         ex.printStackTrace();
         JOptionPane.showMessageDialog(null, "Error: " + ex.getMessage());
-    }
+    } 
+        }  
+        else{
+            
+        }
+
+
     }//GEN-LAST:event_Btn_agregarActionPerformed
+
+    private void Jtf_tipoUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jtf_tipoUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Jtf_tipoUsuarioActionPerformed
+
+    private void Btn_regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_regresarActionPerformed
+             Historial his = new Historial();
+             his.setVisible(true);
+             his.setLocationRelativeTo(null);
+             this.setVisible(false);
+    }//GEN-LAST:event_Btn_regresarActionPerformed
+
+    
+    // este metodo checa el usuario y si el usuario tiene permisos de registro no deja habilitar el boton de regresar
+    // en el caso de que sea el usuario con permisos de seguimiento active el boton y deje volver a la interfaz historial
+    private void FiltroBOTON(){
+        try{
+             int idRol = Sesion.idRol;
+
+        if(idRol == 1 || idRol == 2 || idRol ==4){
+            Btn_regresar.setEnabled(true);
+        }
+        else{
+             Btn_regresar.setEnabled(false);
+             Btn_regresar.setVisible(false);
+        }
+        }catch(Exception e){
+             JOptionPane.showConfirmDialog(null, "Error" + e.getMessage());
+        }
+    }
+    
+    private void Jtf_tituloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jtf_tituloActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Jtf_tituloActionPerformed
 
 
     /**
@@ -441,6 +505,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Btn_agregar;
+    private javax.swing.JButton Btn_regresar;
     private javax.swing.JComboBox<String> CB_Prioridad;
     private javax.swing.JComboBox<String> CB_asignado;
     private javax.swing.JComboBox<String> CB_departamentos;
