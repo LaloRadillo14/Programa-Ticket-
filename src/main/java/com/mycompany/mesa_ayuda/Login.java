@@ -118,7 +118,6 @@ public class Login extends javax.swing.JFrame {
 
         JPasword.setBackground(new java.awt.Color(255, 255, 255));
         JPasword.setForeground(new java.awt.Color(0, 0, 0));
-        JPasword.setText("jPasswordField1");
         JPasword.setBorder(null);
         jPanel1.add(JPasword, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 410, 430, 40));
 

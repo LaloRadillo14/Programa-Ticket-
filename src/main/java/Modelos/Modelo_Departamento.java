@@ -7,6 +7,7 @@ package Modelos;
 import Clases.BD_Conexion;
 import Clases.Departamentos;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -47,4 +48,39 @@ public class Modelo_Departamento {
      }
      return ListaDepartamentos;
  }
+      // Nuevo método para obtener el ID dado el nombre del departamento
+public int getIdPorNombreDepartamento(String nombreDepartamento) {
+    Connection con = BD_Conexion.conectar();
+    PreparedStatement ps = null;
+    ResultSet rs = null;
+    int idDepartamento = -1; // Valor predeterminado de error
+
+    // Consulta que busca el ID_departamento (Id_departamento)
+    // donde el Nombre (Nombre) coincide con el nombre dado
+    String sql = "SELECT Id_departamento FROM departamentos WHERE Nombre = ?";
+
+    try {
+        ps = con.prepareStatement(sql);
+        ps.setString(1, nombreDepartamento);
+        rs = ps.executeQuery();
+
+        if (rs.next()) {
+            // Si encuentra un resultado, retorna el ID
+            idDepartamento = rs.getInt("Id_departamento");
+        }
+    } catch (SQLException ex) {
+        // Manejo de errores (puedes ajustarlo según tu log)
+        Logger.getLogger(Modelo_Departamento.class.getName()).log(Level.SEVERE, "Error al obtener ID por nombre de departamento", ex);
+    } finally {
+        // Asegúrate de cerrar los recursos
+        try {
+            if (rs != null) rs.close();
+            if (ps != null) ps.close();
+            if (con != null) con.close();
+        } catch (SQLException e) {
+            Logger.getLogger(Modelo_Departamento.class.getName()).log(Level.SEVERE, "Error al cerrar recursos", e);
+        }
+    }
+    return idDepartamento;
+}
 }

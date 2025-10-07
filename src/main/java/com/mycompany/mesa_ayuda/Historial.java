@@ -30,6 +30,7 @@ public class Historial extends javax.swing.JFrame {
          MostrarTipoUsuario();
          MostrarDepartamento();
          listarTareas();
+       
     }
 
     private void  MostrarNombreUsuario(){
@@ -78,8 +79,10 @@ public class Historial extends javax.swing.JFrame {
     }
     }
     
+  
+    
     public void listarTareas() {
-    String sql = "SELECT t.Titulo, t.registrado, " +
+    String sql = "SELECT ID,t.Titulo, t.registrado, " +
                  "d.Nombre AS Departamento, " +
                  "u.Nombre AS Usuario, " +
                  "t.TiempoInvertido, " +
@@ -103,20 +106,26 @@ public class Historial extends javax.swing.JFrame {
         modelo.setRowCount(0); // Limpiar tabla
 
         while (rs.next()) {
-            Object[] fila = new Object[7];
-            fila[0] = rs.getString("Titulo");          // Título
-            fila[1] = rs.getTimestamp("registrado");   // Registro
-            fila[2] = rs.getString("Departamento");    // Nombre del departamento
-            fila[3] = rs.getString("Usuario");         // Nombre del usuario/encargado
-            fila[4] = rs.getString("TiempoInvertido"); // Tiempo
-            fila[5] = rs.getString("Estado");          // Nombre del estado
-            fila[6] = rs.getString("Prioridad");       // Nombre de la prioridad
+            Object[] fila = new Object[8];
+            
+            fila[0] = rs.getInt("ID");   
+            fila[1] = rs.getString("Titulo");          // Título
+            fila[2] = rs.getTimestamp("registrado");   // Registro
+            fila[3] = rs.getString("Departamento");    // Nombre del departamento
+            fila[4] = rs.getString("Usuario");         // Nombre del usuario/encargado
+            fila[5] = rs.getString("TiempoInvertido"); // Tiempo
+            fila[6] = rs.getString("Estado");          // Nombre del estado
+            fila[7] = rs.getString("Prioridad");       // Nombre de la prioridad
 
 
             modelo.addRow(fila);
         }
+        
         Tabla_Datos.setModel(modelo);
-
+        Tabla_Datos.getColumnModel().getColumn(0).setMinWidth(0);
+        Tabla_Datos.getColumnModel().getColumn(0).setMaxWidth(0);
+        Tabla_Datos.getColumnModel().getColumn(0).setWidth(0);
+        
     } catch (SQLException e) {
         e.printStackTrace();
         JOptionPane.showMessageDialog(null, "Error al listar las tareas: " + e.getMessage());
@@ -133,13 +142,13 @@ public class Historial extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         Tabla_Datos = new javax.swing.JTable();
         Btn_registro = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        Jtf_usuario = new javax.swing.JTextField();
+        Btn_seguimiento = new javax.swing.JButton();
         Jtf_Tipo_usuario = new javax.swing.JTextField();
         Jtf_departamento = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        Jtf_usuario = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -163,7 +172,7 @@ public class Historial extends javax.swing.JFrame {
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+            .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap(22, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(20, 20, 20))
@@ -173,17 +182,17 @@ public class Historial extends javax.swing.JFrame {
 
         Tabla_Datos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Titulo", "Registro", "Departamento", "Encargado", "Tiempo", "Status", "Prioridad"
+                "ID", "Titulo", "Registro", "Departamento", "Encargado", "Tiempo", "Status", "Prioridad"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -205,18 +214,18 @@ public class Historial extends javax.swing.JFrame {
         });
         jPanel1.add(Btn_registro, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 130, 170, 50));
 
-        jButton2.setBackground(new java.awt.Color(153, 153, 153));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Seguimiento");
-        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 130, 170, 50));
+        Btn_seguimiento.setBackground(new java.awt.Color(153, 153, 153));
+        Btn_seguimiento.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Btn_seguimiento.setForeground(new java.awt.Color(255, 255, 255));
+        Btn_seguimiento.setText("Seguimiento");
+        Btn_seguimiento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Btn_seguimientoActionPerformed(evt);
+            }
+        });
+        jPanel1.add(Btn_seguimiento, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 130, 170, 50));
 
-        Jtf_usuario.setBackground(new java.awt.Color(255, 255, 255));
-        Jtf_usuario.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        Jtf_usuario.setForeground(new java.awt.Color(0, 0, 0));
-        Jtf_usuario.setBorder(null);
-        jPanel1.add(Jtf_usuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 160, 190, 30));
-
+        Jtf_Tipo_usuario.setEditable(false);
         Jtf_Tipo_usuario.setBackground(new java.awt.Color(255, 255, 255));
         Jtf_Tipo_usuario.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Jtf_Tipo_usuario.setForeground(new java.awt.Color(0, 0, 0));
@@ -226,8 +235,9 @@ public class Historial extends javax.swing.JFrame {
                 Jtf_Tipo_usuarioActionPerformed(evt);
             }
         });
-        jPanel1.add(Jtf_Tipo_usuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, 220, 30));
+        jPanel1.add(Jtf_Tipo_usuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 160, 220, 30));
 
+        Jtf_departamento.setEditable(false);
         Jtf_departamento.setBackground(new java.awt.Color(255, 255, 255));
         Jtf_departamento.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Jtf_departamento.setForeground(new java.awt.Color(0, 0, 0));
@@ -248,6 +258,13 @@ public class Historial extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Tipo usuario:");
         jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, -1, -1));
+
+        Jtf_usuario.setEditable(false);
+        Jtf_usuario.setBackground(new java.awt.Color(255, 255, 255));
+        Jtf_usuario.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Jtf_usuario.setForeground(new java.awt.Color(0, 0, 0));
+        Jtf_usuario.setBorder(null);
+        jPanel1.add(Jtf_usuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, 190, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -272,6 +289,23 @@ public class Historial extends javax.swing.JFrame {
     private void Jtf_Tipo_usuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jtf_Tipo_usuarioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Jtf_Tipo_usuarioActionPerformed
+
+    private void Btn_seguimientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_seguimientoActionPerformed
+    int selectedRow = Tabla_Datos.getSelectedRow();  
+    Integer idTicket;
+if (selectedRow == -1) {
+    JOptionPane.showMessageDialog(this, "Por favor, seleccione un registro de la tabla.");
+    return;
+
+}    
+     idTicket = (Integer) Tabla_Datos.getValueAt(selectedRow, 0);
+
+    Seguimiento_incidencias index=new Seguimiento_incidencias(this,true, idTicket,this);
+    index.setLocationRelativeTo(null);
+    index.setVisible(true);
+//    dispose();
+
+    }//GEN-LAST:event_Btn_seguimientoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -310,11 +344,11 @@ public class Historial extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Btn_registro;
+    private javax.swing.JButton Btn_seguimiento;
     private javax.swing.JTextField Jtf_Tipo_usuario;
     private javax.swing.JTextField Jtf_departamento;
     private javax.swing.JTextField Jtf_usuario;
     private javax.swing.JTable Tabla_Datos;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

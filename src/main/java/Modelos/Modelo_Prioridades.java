@@ -7,6 +7,7 @@ package Modelos;
 import Clases.BD_Conexion;
 import Clases.Prioridades;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -48,4 +49,34 @@ public class Modelo_Prioridades {
      }
      return ListaPrioridades;
  }
+ public int getIdPorNombrePrioridad(String nombrePrioridad) {
+    Connection con = BD_Conexion.conectar();
+    PreparedStatement ps = null;
+    ResultSet rs = null;
+    int idPrioridad = -1; // Valor predeterminado de error
+
+    // Consulta que busca el ID (ID_prioridad) donde el Nombre coincide
+    String sql = "SELECT ID_prioridad FROM prioridad WHERE Nombre = ?";
+
+    try {
+        ps = con.prepareStatement(sql);
+        ps.setString(1, nombrePrioridad);
+        rs = ps.executeQuery();
+
+        if (rs.next()) {
+            idPrioridad = rs.getInt("ID_prioridad");
+        }
+    } catch (SQLException ex) {
+        Logger.getLogger(Modelo_Prioridades.class.getName()).log(Level.SEVERE, "Error al obtener ID por nombre de prioridad", ex);
+    } finally {
+        try {
+            if (rs != null) rs.close();
+            if (ps != null) ps.close();
+            if (con != null) con.close();
+        } catch (SQLException e) {
+            Logger.getLogger(Modelo_Prioridades.class.getName()).log(Level.SEVERE, "Error al cerrar recursos", e);
+        }
+    }
+    return idPrioridad;
+}
 }

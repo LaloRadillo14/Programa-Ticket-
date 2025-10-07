@@ -7,6 +7,7 @@ package Modelos;
 import Clases.Asignados;
 import Clases.BD_Conexion;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -47,4 +48,34 @@ public class Modelo_Asignado {
      }
      return ListaAsignados;
  }
+     public int getIdPorNombreAsignados(String nombreUsuario) {
+    Connection con = BD_Conexion.conectar();
+    PreparedStatement ps = null;
+    ResultSet rs = null;
+    int idUsuario = -1; // Valor predeterminado de error
+
+    // Consulta que busca el ID (idUsuario) donde el Nombre coincide
+    String sql = "SELECT idUsuario FROM usuario WHERE Nombre = ?";
+
+    try {
+        ps = con.prepareStatement(sql);
+        ps.setString(1, nombreUsuario);
+        rs = ps.executeQuery();
+
+        if (rs.next()) {
+            idUsuario = rs.getInt("idUsuario");
+        }
+    } catch (SQLException ex) {
+        Logger.getLogger(Modelo_Asignado.class.getName()).log(Level.SEVERE, "Error al obtener ID por nombre de usuario", ex);
+    } finally {
+        try {
+            if (rs != null) rs.close();
+            if (ps != null) ps.close();
+            if (con != null) con.close();
+        } catch (SQLException e) {
+            Logger.getLogger(Modelo_Asignado.class.getName()).log(Level.SEVERE, "Error al cerrar recursos", e);
+        }
+    }
+    return idUsuario;
+}
 }
