@@ -55,6 +55,13 @@ private Historial ventanaHistorial;
         // Llamamos al método para cargar los datos
         cargarDatosTicket(this.idTicket); 
     }
+     
+     public Integer getIdTicketActual(){
+         return this.idTicket; 
+     }
+     
+     
+     
      private void cargarDatosTicket(Integer ticketID) {
         String sql = "SELECT t.Titulo, t.Descripcion, t.TiempoInvertido, t.ultima_actualizacion, " +
                  "t.ID_status, u.Nombre AS NombreUsuario, " +
@@ -326,6 +333,11 @@ private Historial ventanaHistorial;
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Historial");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
         jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 540, 220, 40));
 
         Btn_grabar.setBackground(new java.awt.Color(153, 153, 153));
@@ -486,6 +498,19 @@ private int obtenerIdPrioridad(String nombrePrioridad) {
         JOptionPane.showMessageDialog(this, "Error de base de datos al actualizar: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
     }//GEN-LAST:event_Btn_grabarActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+if (this.idTicket == null) { 
+        JOptionPane.showMessageDialog(this, "Debe cargar un ticket para ver su historial.", "Advertencia", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+
+        this.setVisible(false); // ocultamos la actual
+    Seguimiento_Historial historial = new Seguimiento_Historial(null, true, this);
+    historial.setLocationRelativeTo(null);
+    historial.setVisible(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

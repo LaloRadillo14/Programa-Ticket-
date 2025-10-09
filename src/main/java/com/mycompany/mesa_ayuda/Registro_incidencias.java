@@ -113,10 +113,10 @@ public class Registro_incidencias extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         Btn_regresar = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
-        Jtf_tipoUsuario = new javax.swing.JTextField();
+        JTF_Ticket = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         Jtf_titulo = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
+        Txt_NTicket = new javax.swing.JLabel();
         Jtf_descripcion = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -127,12 +127,15 @@ public class Registro_incidencias extends javax.swing.JFrame {
         CB_departamentos = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         Jta_actualizacion = new javax.swing.JTextArea();
-        jButton1 = new javax.swing.JButton();
+        Btn_historial = new javax.swing.JButton();
         Btn_agregar = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         CB_Prioridad = new javax.swing.JComboBox<>();
         jLabel10 = new javax.swing.JLabel();
         Jtf_tiempo = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        Jtf_tipoUsuario = new javax.swing.JTextField();
+        jButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -180,23 +183,22 @@ public class Registro_incidencias extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Titulo");
-        CB_prioridad.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, -1, -1));
+        CB_prioridad.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, -1, -1));
 
-        Jtf_tipoUsuario.setEditable(false);
-        Jtf_tipoUsuario.setBackground(new java.awt.Color(255, 255, 255));
-        Jtf_tipoUsuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        Jtf_tipoUsuario.setForeground(new java.awt.Color(0, 0, 0));
-        Jtf_tipoUsuario.addActionListener(new java.awt.event.ActionListener() {
+        JTF_Ticket.setBackground(new java.awt.Color(255, 255, 255));
+        JTF_Ticket.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        JTF_Ticket.setForeground(new java.awt.Color(0, 0, 0));
+        JTF_Ticket.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                Jtf_tipoUsuarioActionPerformed(evt);
+                JTF_TicketActionPerformed(evt);
             }
         });
-        CB_prioridad.add(Jtf_tipoUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 110, 130, 30));
+        CB_prioridad.add(JTF_Ticket, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 110, 190, 30));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Asignado");
-        CB_prioridad.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 300, -1, -1));
+        CB_prioridad.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 310, -1, -1));
 
         Jtf_titulo.setBackground(new java.awt.Color(255, 255, 255));
         Jtf_titulo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -206,22 +208,22 @@ public class Registro_incidencias extends javax.swing.JFrame {
                 Jtf_tituloActionPerformed(evt);
             }
         });
-        CB_prioridad.add(Jtf_titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 590, 40));
+        CB_prioridad.add(Jtf_titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, 590, 40));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("Tipo usuario");
-        CB_prioridad.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 120, -1, -1));
+        Txt_NTicket.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Txt_NTicket.setForeground(new java.awt.Color(0, 0, 0));
+        Txt_NTicket.setText("Numero ticket");
+        CB_prioridad.add(Txt_NTicket, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, -1, -1));
 
         Jtf_descripcion.setBackground(new java.awt.Color(255, 255, 255));
         Jtf_descripcion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Jtf_descripcion.setForeground(new java.awt.Color(0, 0, 0));
-        CB_prioridad.add(Jtf_descripcion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 600, 40));
+        CB_prioridad.add(Jtf_descripcion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 600, 40));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Descripcion");
-        CB_prioridad.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, -1, -1));
+        CB_prioridad.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
@@ -231,7 +233,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Estado");
-        CB_prioridad.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 300, -1, -1));
+        CB_prioridad.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, -1, -1));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
@@ -242,13 +244,13 @@ public class Registro_incidencias extends javax.swing.JFrame {
         CB_estado.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         CB_estado.setForeground(new java.awt.Color(0, 0, 0));
         CB_estado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "En proceso", "Pendiente por atender", "Atendida" }));
-        CB_prioridad.add(CB_estado, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 330, 170, 40));
+        CB_prioridad.add(CB_estado, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 340, 170, 40));
 
         CB_asignado.setBackground(new java.awt.Color(255, 255, 255));
         CB_asignado.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         CB_asignado.setForeground(new java.awt.Color(0, 0, 0));
         CB_asignado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        CB_prioridad.add(CB_asignado, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 330, 200, 40));
+        CB_prioridad.add(CB_asignado, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 340, 200, 40));
 
         CB_departamentos.setBackground(new java.awt.Color(255, 255, 255));
         CB_departamentos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -259,7 +261,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
                 CB_departamentosActionPerformed(evt);
             }
         });
-        CB_prioridad.add(CB_departamentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 330, 220, 40));
+        CB_prioridad.add(CB_departamentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 340, 220, 40));
 
         Jta_actualizacion.setBackground(new java.awt.Color(255, 255, 255));
         Jta_actualizacion.setColumns(20);
@@ -270,8 +272,8 @@ public class Registro_incidencias extends javax.swing.JFrame {
 
         CB_prioridad.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 420, 430, 120));
 
-        jButton1.setText("Historial");
-        CB_prioridad.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 560, 200, 40));
+        Btn_historial.setText("Historial");
+        CB_prioridad.add(Btn_historial, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 560, 200, 40));
 
         Btn_agregar.setText("Registrar");
         Btn_agregar.addActionListener(new java.awt.event.ActionListener() {
@@ -284,7 +286,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Departamento");
-        CB_prioridad.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 300, -1, -1));
+        CB_prioridad.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 310, -1, -1));
 
         CB_Prioridad.setBackground(new java.awt.Color(255, 255, 255));
         CB_Prioridad.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -301,6 +303,31 @@ public class Registro_incidencias extends javax.swing.JFrame {
         Jtf_tiempo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Jtf_tiempo.setForeground(new java.awt.Color(0, 0, 0));
         CB_prioridad.add(Jtf_tiempo, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 500, 180, 40));
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel11.setText("Tipo usuario");
+        CB_prioridad.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 110, -1, -1));
+
+        Jtf_tipoUsuario.setEditable(false);
+        Jtf_tipoUsuario.setBackground(new java.awt.Color(255, 255, 255));
+        Jtf_tipoUsuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Jtf_tipoUsuario.setForeground(new java.awt.Color(0, 0, 0));
+        Jtf_tipoUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Jtf_tipoUsuarioActionPerformed(evt);
+            }
+        });
+        CB_prioridad.add(Jtf_tipoUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 110, 110, 30));
+
+        jButton2.setBackground(new java.awt.Color(51, 102, 255));
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/211817_search_strong_icon (1).png"))); // NOI18N
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        CB_prioridad.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 110, 50, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -389,7 +416,7 @@ public class Registro_incidencias extends javax.swing.JFrame {
                                "VALUES (?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?)";
             PreparedStatement psInsert = con.prepareStatement(sqlInsert);
 
-            psInsert.setString(1, Jtf_tipoUsuario.getText());
+            psInsert.setString(1, JTF_Ticket.getText());
             psInsert.setInt(2, idDepartamento);
             psInsert.setInt(3, idUsuario);
             psInsert.setInt(4, idEstado);
@@ -433,9 +460,9 @@ public class Registro_incidencias extends javax.swing.JFrame {
 
     }//GEN-LAST:event_Btn_agregarActionPerformed
 
-    private void Jtf_tipoUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jtf_tipoUsuarioActionPerformed
+    private void JTF_TicketActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JTF_TicketActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_Jtf_tipoUsuarioActionPerformed
+    }//GEN-LAST:event_JTF_TicketActionPerformed
 
     private void Btn_regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_regresarActionPerformed
              Historial his = new Historial();
@@ -453,10 +480,19 @@ public class Registro_incidencias extends javax.swing.JFrame {
 
         if(idRol == 1 || idRol == 2 || idRol ==4){
             Btn_regresar.setEnabled(true);
+            Txt_NTicket.setEnabled(false);
+            JTF_Ticket.setEnabled(false);
+            Btn_historial.setEnabled(true);
         }
         else{
              Btn_regresar.setEnabled(false);
              Btn_regresar.setVisible(false);
+             Txt_NTicket.setEnabled(true);
+             Txt_NTicket.setVisible(true);
+              JTF_Ticket.setEnabled(true);
+              JTF_Ticket.setVisible(true);
+              Btn_historial.setEnabled(false);
+              Btn_historial.setVisible(false);
         }
         }catch(Exception e){
              JOptionPane.showConfirmDialog(null, "Error" + e.getMessage());
@@ -466,6 +502,32 @@ public class Registro_incidencias extends javax.swing.JFrame {
     private void Jtf_tituloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jtf_tituloActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Jtf_tituloActionPerformed
+
+    private void Jtf_tipoUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jtf_tipoUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Jtf_tipoUsuarioActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+       String idTexto = JTF_Ticket.getText().trim();
+
+    if(idTexto.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Ingresa un ID de ticket.", "Advertencia", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        int idTicket = Integer.parseInt(idTexto);
+
+        // Abrir la ventana de historial
+        Seguimiento_Historial historial = new Seguimiento_Historial(null, true,idTicket);
+        historial.setLocationRelativeTo(null); // Centrar ventana
+        historial.cargarHistorialTicket(idTicket); // Llamamos al método que llena la tabla
+        historial.setVisible(true); // Mostrar la ventana
+
+    } catch (NumberFormatException ex) {
+        JOptionPane.showMessageDialog(this, "El ID del ticket debe ser un número.", "Error", JOptionPane.ERROR_MESSAGE);
+    }   
+    }//GEN-LAST:event_jButton2ActionPerformed
 
 
     /**
@@ -505,23 +567,26 @@ public class Registro_incidencias extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Btn_agregar;
+    private javax.swing.JButton Btn_historial;
     private javax.swing.JButton Btn_regresar;
     private javax.swing.JComboBox<String> CB_Prioridad;
     private javax.swing.JComboBox<String> CB_asignado;
     private javax.swing.JComboBox<String> CB_departamentos;
     private javax.swing.JComboBox<String> CB_estado;
     private javax.swing.JPanel CB_prioridad;
+    private javax.swing.JTextField JTF_Ticket;
     private javax.swing.JTextArea Jta_actualizacion;
     private javax.swing.JTextField Jtf_descripcion;
     private javax.swing.JTextField Jtf_tiempo;
     private javax.swing.JTextField Jtf_tipoUsuario;
     private javax.swing.JTextField Jtf_titulo;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel Txt_NTicket;
+    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
